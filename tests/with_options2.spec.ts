@@ -166,7 +166,11 @@ describe("with options", () => {
 
       If a==b and c==d, then the theorem is true.
 
-      If a=:=b and c=:=d, then the theorem is true.
+      If a\\\\==b and c\\\\==d, then the theorem is true.
+
+      If a==b and c\\\\==d, then the theorem is true.
+
+      If a\\\\==b and c==d, then the theorem is true.
     `;
 
     expect(await process(input, options)).toMatchInlineSnapshot(`
@@ -175,6 +179,8 @@ describe("with options", () => {
       <p>If a
         <yellow class="remark-marker-yellow">b and c</yellow>d, then the theorem is true.
       </p>
+      <p>If a==b and c==d, then the theorem is true.</p>
+      <p>If a==b and c==d, then the theorem is true.</p>
       <p>If a==b and c==d, then the theorem is true.</p>
       "
     `);
@@ -187,7 +193,7 @@ describe("with options", () => {
 
       ==If a==b and c==d, then the theorem is true.==
 
-      ==If a=:=b and c=:=d, then the theorem is true.==
+      ==If a\\\\==b and c\\\\==d, then the theorem is true.==
     `;
 
     expect(await process(input, options)).toMatchInlineSnapshot(`

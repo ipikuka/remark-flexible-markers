@@ -125,6 +125,36 @@ Here are some bad usage, and will not work.
 =ab=text with more than one classification==
 ```
 
+#### Escaping `==` markers
+
+To render literal `==` characters or classification markers (such as `=r=`, `=b=`, etc.) without converting them into a `<mark>` element, escape either or both markers with a double backslash (`\\`).
+
+For example, the following Markdown:
+
+```markdown
+If a==b and c==d, then the theorem is true.
+
+If a\\==b and c\\==d, then the theorem is true.
+
+If a\\==b and c==d, then the theorem is true.
+
+If a==b and c\\==d, then the theorem is true.
+```
+
+will produce:
+
+```html
+<p>If a<mark class="flexible-marker flexible-marker-default">b and c</mark>d, then the theorem is true.</p>
+<p>If a==b and c==d, then the theorem is true.</p>
+<p>If a==b and c==d, then the theorem is true.</p>
+<p>If a==b and c==d, then the theorem is true.</p>
+```
+
+The same escape mechanism also applies to classification markers (`\\=r=`).
+
+> [!NOTE]
+> A single backslash (`\`) is not sufficient to escape markers because `remark-flexible-markers` operates at the mdast level, where standard Markdown backslash escapes have already been processed. Use a double backslash (`\\`) instead.
+
 ## It is more flexible and powerful
 
 As of version `^1.2.0`, **`remark-flexible-markers`** can handle also the syntax containing other markdown phrases like `strong`, `emphasis`, `link` etc. For example:

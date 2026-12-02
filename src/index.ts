@@ -140,17 +140,20 @@ type PartiallyRequiredFlexibleMarkerOptions = Prettify<
 // the new regex is strict!
 // it doesn't allow a space after the first double equity sign
 // it doesn't allow a space before the last double equity sign
-export const REGEX = /=([a-z]?)=(?![\s=])([\s\S]*?)(?<![\s=])==/;
-export const REGEX_GLOBAL = /=([a-z]?)=(?![\s=])([\s\S]*?)(?<![\s=])==/g;
+// added also negative lookbehind for not having a double backslash before (escape prefix)
+export const REGEX = /(?<!\\\\)=([a-z]?)=(?![\s=])([\s\S]*?)(?<![\s=])(?<!\\\\)==/;
+export const REGEX_GLOBAL = /(?<!\\\\)=([a-z]?)=(?![\s=])([\s\S]*?)(?<![\s=])(?<!\\\\)==/g;
 
-export const REGEX_STARTING = /=([a-z]?)=(?![\s]|=+\s)/;
-export const REGEX_STARTING_GLOBAL = /=([a-z]?)=(?![\s]|=+\s)/g;
+export const REGEX_STARTING = /(?<!\\\\)=([a-z]?)=(?![\s]|=+\s)/;
+export const REGEX_STARTING_GLOBAL = /(?<!\\\\)=([a-z]?)=(?![\s]|=+\s)/g;
 
-export const REGEX_ENDING = /(?<!\s|\s=|\s==|\s===|\s====)==/;
-export const REGEX_ENDING_GLOBAL = /(?<!\s|\s=|\s==|\s===|\s====)==/g;
+export const REGEX_ENDING = /(?<!\\\\|\s|\s=|\s==|\s===|\s====)==/;
+export const REGEX_ENDING_GLOBAL = /(?<!\\\\|\s|\s=|\s==|\s===|\s====)==/g;
 
-export const REGEX_EMPTY = /=([a-z]?)=\s*==/;
-export const REGEX_EMPTY_GLOBAL = /=([a-z]?)=\s*==/g;
+export const REGEX_EMPTY = /(?<!\\\\)=([a-z]?)=\s*==/;
+export const REGEX_EMPTY_GLOBAL = /(?<!\\\\)=([a-z]?)=\s*==/g;
+
+const REGEX_ESCAPED_GLOBAL = /\\\\(?==[a-z]?=)/g;
 
 /**
  *
@@ -469,6 +472,11 @@ const plugin: Plugin<[FlexibleMarkerOptions?], Root> = (options) => {
     if (settings.actionForEmptyContent !== "keep") {
       visit(tree, "text", visitorThird);
     }
+
+    // remove escape prefixes from escaped highlight markers
+    visit(tree, "text", (node) => {
+      node.value = node.value.replace(REGEX_ESCAPED_GLOBAL, "");
+    });
   };
 
   return transformer;

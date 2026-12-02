@@ -154,14 +154,20 @@ describe("no options", () => {
 
       If a==b and c==d, then the theorem is true.
 
-      If a=:=b and c=:=d, then the theorem is true.
+      If a\\\\==b and c\\\\==d, then the theorem is true.
+
+      If a==b and c\\\\==d, then the theorem is true.
+
+      If a\\\\==b and c==d, then the theorem is true.
     `;
 
     expect(await process(input)).toMatchInlineSnapshot(`
       "
       <p>If a == b and c == d, then the theorem is true.</p>
       <p>If a<mark class="flexible-marker flexible-marker-default">b and c</mark>d, then the theorem is true.</p>
-      <p>If a=:=b and c=:=d, then the theorem is true.</p>
+      <p>If a==b and c==d, then the theorem is true.</p>
+      <p>If a==b and c==d, then the theorem is true.</p>
+      <p>If a==b and c==d, then the theorem is true.</p>
       "
     `);
   });
@@ -173,14 +179,14 @@ describe("no options", () => {
 
       ==If a==b and c==d, then the theorem is true.==
 
-      ==If a=:=b and c=:=d, then the theorem is true.==
+      ==If a\\\\==b and c\\\\==d, then the theorem is true.==
     `;
 
     expect(await process(input)).toMatchInlineSnapshot(`
       "
       <p><mark class="flexible-marker flexible-marker-default">If a == b and c == d, then the theorem is true.</mark></p>
       <p><mark class="flexible-marker flexible-marker-default">If a</mark>b and c<mark class="flexible-marker flexible-marker-default">d, then the theorem is true.</mark></p>
-      <p><mark class="flexible-marker flexible-marker-default">If a=:=b and c=:=d, then the theorem is true.</mark></p>
+      <p><mark class="flexible-marker flexible-marker-default">If a==b and c==d, then the theorem is true.</mark></p>
       "
     `);
   });
