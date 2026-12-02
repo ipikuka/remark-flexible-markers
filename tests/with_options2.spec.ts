@@ -12,7 +12,6 @@ const options: FlexibleMarkerOptions = {
   markerTagName: (color) => {
     return color ?? "yellow";
   },
-  equalityOperator: "=:=",
   actionForEmptyContent: "remove",
 };
 

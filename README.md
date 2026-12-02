@@ -173,7 +173,6 @@ use(remarkFlexibleMarkers, {
   markerTagName?: string | TagNameFunction; // default is "mark"
   markerClassName?: string | ClassNameFunction; // default is "flexible-marker"
   markerProperties?: PropertyFunction;
-  equalityOperator?: string;
   actionForEmptyContent?: "keep" | "remove" | "marker"; // // default is "marker"
 } as FlexibleMarkerOptions);
 ```
@@ -370,38 +369,6 @@ Now, the mark nodes which have a color classification will contain `data-color` 
   <mark class="flexible-marker flexible-marker-red" data-color="red">marked content</mark>
 </p>
 ```
-
-#### `equalityOperator`
-
-It is a **string** option in order not to confuse with mathematical equality operator like `if a == b, then ...`.
-
-If there is a space around **double equality** in a mathematical text, there is no problem, since the plugin will not match with these.
-
-`If a == b and c == d then the theorem is right.` --> will not cause any problem.
-
-But, if there is **NO** space around **double equality** in a mathematical text, the plugin assumes they are marker but actually not. 
-
-`If a==b and c==d then the theorem is right.` --> will cause the plugin match a marker `<mark>b and c</mark>`, unwantedly.
-
-In order the plugin to handle this kind of mathematical expressions correctly, there is `equalityOperator` option.
-
-```javascript
-use(remarkFlexibleMarkers, {
-  equalityOperator: "=:=",
-});
-```
-
-```markdown
-If a=:=b and c=:=d then the theorem is right
-```
-
-Now, the plugin is going to convert the `=:=` into `==` as should be. 
-
-```html
-<p>If a==b and c==d then the theorem is right</p>
-```
-
-By default, the option is **undefined**, which means no check happens.
 
 #### `actionForEmptyContent`
 

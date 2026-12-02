@@ -16,7 +16,6 @@ const options: FlexibleMarkerOptions = {
       className: undefined, // shouldn't be taken account
     };
   },
-  equalityOperator: "=:=",
 };
 
 describe("with options - fail", () => {

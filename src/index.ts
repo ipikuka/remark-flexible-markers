@@ -116,7 +116,6 @@ export type FlexibleMarkerOptions = {
   markerTagName?: string | TagNameFunction;
   markerClassName?: string | ClassNameFunction;
   markerProperties?: PropertyFunction;
-  equalityOperator?: string;
   actionForEmptyContent?: "keep" | "remove" | "mark";
 };
 
@@ -469,14 +468,6 @@ const plugin: Plugin<[FlexibleMarkerOptions?], Root> = (options) => {
     // to find empty markers (==== or == ==)
     if (settings.actionForEmptyContent !== "keep") {
       visit(tree, "text", visitorThird);
-    }
-
-    // to correct the mathematical double equity signs
-    if (settings.equalityOperator) {
-      const REGEX_EQUALITY = new RegExp(settings.equalityOperator, "gi");
-      visit(tree, "text", (node) => {
-        node.value = node.value.replaceAll(REGEX_EQUALITY, "==");
-      });
     }
   };
 
