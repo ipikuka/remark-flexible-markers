@@ -140,20 +140,21 @@ type PartiallyRequiredFlexibleMarkerOptions = Prettify<
 // the new regex is strict!
 // it doesn't allow a space after the first double equity sign
 // it doesn't allow a space before the last double equity sign
-// added also negative lookbehind for not having a double backslash before (escape prefix)
-export const REGEX = /(?<!\\\\)=([a-z]?)=(?![\s=])([\s\S]*?)(?<![\s=])(?<!\\\\)==/;
-export const REGEX_GLOBAL = /(?<!\\\\)=([a-z]?)=(?![\s=])([\s\S]*?)(?<![\s=])(?<!\\\\)==/g;
+// added also negative lookbehind for not having a backslash before (escape prefix);
+// it is one backslash in the text, since markdown turns the double backslash into one
+export const REGEX = /(?<!\\)=([a-z]?)=(?![\s=])([\s\S]*?)(?<![\s=])(?<!\\)==/;
+export const REGEX_GLOBAL = /(?<!\\)=([a-z]?)=(?![\s=])([\s\S]*?)(?<![\s=])(?<!\\)==/g;
 
-export const REGEX_STARTING = /(?<!\\\\)=([a-z]?)=(?![\s]|=+\s)/;
-export const REGEX_STARTING_GLOBAL = /(?<!\\\\)=([a-z]?)=(?![\s]|=+\s)/g;
+export const REGEX_STARTING = /(?<!\\)=([a-z]?)=(?![\s]|=+\s)/;
+export const REGEX_STARTING_GLOBAL = /(?<!\\)=([a-z]?)=(?![\s]|=+\s)/g;
 
-export const REGEX_ENDING = /(?<!\\\\|\s|\s=|\s==|\s===|\s====)==/;
-export const REGEX_ENDING_GLOBAL = /(?<!\\\\|\s|\s=|\s==|\s===|\s====)==/g;
+export const REGEX_ENDING = /(?<!\\|\s|\s=|\s==|\s===|\s====)==/;
+export const REGEX_ENDING_GLOBAL = /(?<!\\|\s|\s=|\s==|\s===|\s====)==/g;
 
-export const REGEX_EMPTY = /(?<!\\\\)=([a-z]?)=\s*==/;
-export const REGEX_EMPTY_GLOBAL = /(?<!\\\\)=([a-z]?)=\s*==/g;
+export const REGEX_EMPTY = /(?<!\\)=([a-z]?)=\s*==/;
+export const REGEX_EMPTY_GLOBAL = /(?<!\\)=([a-z]?)=\s*==/g;
 
-const REGEX_ESCAPED_GLOBAL = /\\\\(?==[a-z]?=)/g;
+const REGEX_ESCAPED_GLOBAL = /\\(?==[a-z]?=)/g;
 
 /**
  *
