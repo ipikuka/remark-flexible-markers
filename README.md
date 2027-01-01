@@ -1,7 +1,7 @@
 # remark-flexible-markers
 
 **A robust Next.js newsletter `Next.js Weekly` is sponsoring me** 💖
-[![NextjsWeekly banner](./assets/next-js-weekly.png)](https://nextjsweekly.com/)
+[![NextjsWeekly banner](https://raw.githubusercontent.com/ipikuka/next-mdx-remote-client/main/assets/next-js-weekly.png)](https://nextjsweekly.com/)
 
 A warm thanks 🙌 to [@ErfanEbrahimnia](https://github.com/ErfanEbrahimnia), [@avitorio](https://github.com/avitorio), [@recepkyk](https://github.com/recepkyk), and [@LSeaburg](https://github.com/LSeaburg) for the [support](https://github.com/sponsors/ipikuka) 💖
 
